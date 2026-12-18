@@ -24,6 +24,13 @@ echo "     TokenId: " $TOKEN_ID
 
 echo
 echo
+echo "Revoke Client Credentials Test"
+echo "Revoking client_id " $CLIENT_ID "..."
+response=$(curl -sku "$USERNAME" -X DELETE -d "${CLIENT_ID}" 'https://localhost:8443/gateway/cc-test/clientid/api/v1/oauth/credentials/revoke')
+echo "response: " $response
+
+echo
+echo
 echo "API Key Test"
 response=$(curl -sku $USERNAME 'https://localhost:8443/gateway/apikey-test/apikey/api/v1/auth/key')
 #echo "response: " $response
@@ -42,4 +49,12 @@ TOKEN_ID=$(jq -r '.token_id' <<< "$response")
 
 echo "Access Token: " $TOKEN
 echo "     TokenId: " $TOKEN_ID
+
+echo
+echo
+echo "Revoke API Key Test"
+echo "Revoking API Key " $KEY_ID "..."
+response=$(curl -sku "$USERNAME" -X DELETE -d "${KEY_ID}" 'https://localhost:8443/gateway/apikey-test/apikey/api/v1/auth/key/revoke')
+echo "response: " $response
+
 
